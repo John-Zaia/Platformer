@@ -288,70 +288,56 @@ Level createLevel1(sf::Texture& groundTexture, sf::Texture& obstacleTexture, sf:
 	return level;
 }
 
-std::vector<sf::RectangleShape> level2Platforms(sf::Texture& groundTexture)
+Level createLevel2(sf::Texture& groundTexture,
+	sf::Texture& obstacleTexture,
+	sf::Texture& portalTexture)
 {
-	std::vector<sf::RectangleShape> platforms;
+	Level level(4800.f);
 
-	// Ceiling for the whole level 
-	platforms.push_back(setupPlatform(4800.f, 30.f, 0.f, 300.f, groundTexture));
+	// Ceiling for the whole level
+	level.addPlatform(4800.f, 30.f, 0.f, 300.f, groundTexture);
 
 	// Zone 1 floor
-	platforms.push_back(setupPlatform(1650.f, 30.f, 0.f, 570.f, groundTexture));
+	level.addPlatform(1650.f, 30.f, 0.f, 570.f, groundTexture);
 
-	// Zone 2 floor, starts after the 200px pit and holds the first portal
-	platforms.push_back(setupPlatform(550.f, 30.f, 1850.f, 570.f, groundTexture));
+	// Zone 2 floor
+	level.addPlatform(550.f, 30.f, 1850.f, 570.f, groundTexture);
 
-	// Zone 3 floor, starts well before the second portal's landing spot
-	platforms.push_back(setupPlatform(1500.f, 30.f, 3300.f, 570.f, groundTexture));
+	// Zone 3 floor
+	level.addPlatform(1500.f, 30.f, 3300.f, 570.f, groundTexture);
 
+	// Zone 1 obstacles
+	level.addTriangle(20.f, 3, 400.f, 540.f, 0.f, obstacleTexture);
 
-	return platforms;
-}
+	level.addTriangle(20.f, 3, 800.f, 540.f, 0.f, obstacleTexture);
+	level.addTriangle(20.f, 3, 830.f, 540.f, 0.f, obstacleTexture);
 
-std::vector<sf::CircleShape> level2Triangles(sf::Texture& obstacleTexture)
-{
-	std::vector<sf::CircleShape> triangleObstacles;
+	level.addTriangle(20.f, 3, 1200.f, 540.f, 0.f, obstacleTexture);
+	level.addTriangle(20.f, 3, 1230.f, 540.f, 0.f, obstacleTexture);
+	level.addTriangle(20.f, 3, 1260.f, 540.f, 0.f, obstacleTexture);
 
-	// Zone 1: floor spikes, growing from 1 to 3
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 400.f, 540.f, 0.f, obstacleTexture));
+	// Zone 2 ceiling obstacles
+	level.addTriangle(20.f, 3, 2700.f, 360.f, 180.f, obstacleTexture);
+	level.addTriangle(20.f, 3, 2730.f, 360.f, 180.f, obstacleTexture);
+	level.addTriangle(20.f, 3, 2760.f, 360.f, 180.f, obstacleTexture);
 
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 800.f, 540.f, 0.f, obstacleTexture));
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 830.f, 540.f, 0.f, obstacleTexture));
+	level.addTriangle(20.f, 3, 3100.f, 360.f, 180.f, obstacleTexture);
+	level.addTriangle(20.f, 3, 3130.f, 360.f, 180.f, obstacleTexture);
 
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 1200.f, 540.f, 0.f, obstacleTexture));
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 1230.f, 540.f, 0.f, obstacleTexture));
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 1260.f, 540.f, 0.f, obstacleTexture));
+	// Zone 3 floor obstacles
+	level.addTriangle(20.f, 3, 3950.f, 540.f, 0.f, obstacleTexture);
+	level.addTriangle(20.f, 3, 3980.f, 540.f, 0.f, obstacleTexture);
+	level.addTriangle(20.f, 3, 4010.f, 540.f, 0.f, obstacleTexture);
 
-	// Zone 2: ceiling spikes 
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 2700.f, 360.f, 180.f, obstacleTexture));
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 2730.f, 360.f, 180.f, obstacleTexture));
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 2760.f, 360.f, 180.f, obstacleTexture));
-
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 3100.f, 360.f, 180.f, obstacleTexture));
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 3130.f, 360.f, 180.f, obstacleTexture));
-
-	// Zone 3: floor spikes after gravity is restored
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 3950.f, 540.f, 0.f, obstacleTexture));
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 3980.f, 540.f, 0.f, obstacleTexture));
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 4010.f, 540.f, 0.f, obstacleTexture));
-
-	triangleObstacles.push_back(setupTriangle(20.f, 3, 4400.f, 540.f, 0.f, obstacleTexture));
-
-
-	return triangleObstacles;
-}
-
-std::vector<Portal> level2Portals(sf::Texture& portalTexture)
-{
-	std::vector<Portal> portals;
+	level.addTriangle(20.f, 3, 4400.f, 540.f, 0.f, obstacleTexture);
 
 	// Reverse gravity
-	portals.emplace_back(2250.f, 442.f, 2.f, 2.f, portalTexture);
+	level.addPortal(2250.f, 442.f, 2.f, 2.f, portalTexture);
 
 	// Restore gravity
-	portals.emplace_back(3500.f, 330.f, 2.f, 2.f, portalTexture);
+	level.addPortal(3500.f, 330.f, 2.f, 2.f, portalTexture);
 
-	return portals;
+	return level;
 }
 
 int main()
@@ -380,10 +366,7 @@ int main()
 	sf::View camera(sf::Vector2f(0.f, 0.f), sf::Vector2f(800.f, 600.f));
 
 	Level level1 = createLevel1(groundTexture, obstacleTexture, portalTexture);
-
-	std::vector<sf::RectangleShape> level2Platform = level2Platforms(groundTexture);
-	std::vector<sf::CircleShape> level2Triangle = level2Triangles(obstacleTexture);
-	std::vector<Portal> level2Portal = level2Portals(portalTexture);
+	Level level2 = createLevel2(groundTexture, obstacleTexture, portalTexture);
 
 	sf::Font font;
 	if (!font.openFromFile("text.ttf")) { return 1; }
@@ -471,19 +454,15 @@ int main()
 		else if (gameState == GameState::Level2)
 		{
 			currentLevel = GameState::Level2;
+
 			float deltaTime = clock.restart().asSeconds();
 
-			if (player.getPosition().x >= 4800)
+			if (level2.isComplete(player))
 			{
 				gameState = GameState::LevelComplete;
 			}
 
-			player.update(deltaTime, level2Platform, level2Triangle);
-
-			for (auto& portal : level2Portal)
-			{
-				portal.update(player, portalSound);
-			}
+			level2.update(player, deltaTime, portalSound);
 
 			updateCamera(player, camera, window);
 
@@ -493,8 +472,8 @@ int main()
 
 			window.clear();
 
-			drawGame(window, level2Portal, level2Platform, level2Triangle, deaths);
-
+			level2.draw(window);
+			window.draw(deaths);
 			player.draw(window);
 		}
 		else if (gameState == GameState::LevelComplete)
